@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace Calculator
 {
@@ -7,12 +7,21 @@ namespace Calculator
         static void Main(string[] args)
         {
             Console.WriteLine("Enter number1 :");
-            double num1 = Convert.ToDouble(Console.ReadLine());
+            double num1;
+            while (!double.TryParse(Console.ReadLine(), out num1))
+            {
+                Console.WriteLine("Invalid try again");
+            }
 
             Console.WriteLine("Enter Operator: ");
-            String op=Console.ReadLine();
+            string? op = Console.ReadLine();
+
             Console.WriteLine("Enter number2 :");
-            double num2 = Convert.ToDouble(Console.ReadLine());
+            double num2;
+            while (!double.TryParse(Console.ReadLine(), out num2))
+            {
+                Console.WriteLine("Invalid try again:");
+            }
 
             switch (op)
             {
